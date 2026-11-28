@@ -69,9 +69,7 @@ class Token:
         elif isinstance(other, str):
             return self.string == other
         else:
-            raise TypeError(
-                "A token can only be compared to another token or to a string."
-            )
+            return NotImplemented
 
     def __repr__(self):
         """Nicely formatted token to help with debugging session.
