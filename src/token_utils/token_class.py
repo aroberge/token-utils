@@ -154,9 +154,8 @@ class Token:
 
     def is_f_string(self):
         """Return True if the token is an f-string"""
-        return self.type == _py_tokenize.STRING and (
-            self.string.startswith("f") or self.string.startswith("F")
-        )
+        prefixes = ("f", "F", "rf", "Rf", "rF", "RF")
+        return self.type == _py_tokenize.STRING and (self.string.startswith(prefixes))
 
     def is_float(self):
         """Returns True if the token represents a float."""

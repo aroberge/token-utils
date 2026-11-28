@@ -130,6 +130,15 @@ def test_is_f_string():
     assert tokens[1].is_string()
     assert not tokens[1].is_f_string()
 
+    tokens = tokenize("rf'something'")
+    assert tokens[0].is_f_string()
+    tokens = tokenize("rF'something'")
+    assert tokens[0].is_f_string()
+    tokens = tokenize("Rf'something'")
+    assert tokens[0].is_f_string()
+    tokens = tokenize("RF'something'")
+    assert tokens[0].is_f_string()
+
 
 def test_is_float():
     tokens = tokenize("1.0 + 2.0j - 1")

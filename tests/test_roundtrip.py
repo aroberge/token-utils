@@ -165,3 +165,17 @@ def test_invalid_octal():
 def test_non_printable_character():
     source = 'print\x17("Hello")'
     assert untokenize(tokenize(source)) == source
+
+
+weird_indent = """
+if True:
+    # comment one
+    x = 1
+# comment two
+x = 2
+# comment three
+"""
+
+
+def test_weird_indent():
+    check_all(weird_indent)
